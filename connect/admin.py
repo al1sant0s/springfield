@@ -36,11 +36,12 @@ class DeviceTokenAdmin(admin.ModelAdmin):
     list_display = [
         "advertising_id",
         "user",
+        "manufacturer",
         "device_model",
         "login_status",
         "timestamp",
     ]
-    list_filter = ["login_status", "device_model"]
+    list_filter = ["login_status", "manufacturer", "device_model"]
     search_fields = ["advertising_id", "user__email", "user__username"]
     readonly_fields = [
         "advertising_id",
@@ -55,7 +56,7 @@ class DeviceTokenAdmin(admin.ModelAdmin):
     fieldsets = [
         (
             "Device Details",
-            {"fields": ("advertising_id", "timestamp", "device_model", "login_status")},
+            {"fields": ("advertising_id", "timestamp", "manufacturer", "device_model", "login_status")},
         ),
         (
             "Game Identifiers",
